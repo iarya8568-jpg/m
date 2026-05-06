@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Scanner 3000</title>
+    <style>
+        body {
+            margin: 0;
+            background: #050505;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            border: 2px solid #00ffcc;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #00ffcc;
+            background: rgba(0, 0, 0, 0.8);
+            width: 320px;
+        }
+
+        #status {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            color: #888;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 100%;
+            background: #222;
+            border: 1px solid #00ffcc;
+            margin: 15px 0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        #fill {
+            width: 0%;
+            height: 20px;
+            background: #00ffcc;
+            transition: 0.1s;
+        }
+
+        .btn {
+            background: transparent;
+            color: #00ffcc;
+            border: 1px solid #00ffcc;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #00ffcc;
+            color: #000;
+            box-shadow: 0 0 20px #00ffcc;
+        }
+
+        #result {
+            display: none;
+            margin-top: 20px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>BRO_SCANNER v1.0</h2>
+        <div id="status">Ready to analyze bond...</div>
+
+        <div class="progress-bar">
+            <div id="fill"></div>
+        </div>
+
+        <button class="btn" id="startBtn" onclick="startScan()">INITIATE SCAN</button>
+
+        <div id="result">
+            <h1 style="color: #ff00ff;">100% KAMINAPAN</h1>
+            <p>Verdict: no. 1 bakchod! Q re madar.... gym jayega ki nai🍻</p>
+        </div>
+    </div>
+
+    <script>
+        function startScan() {
+            const btn = document.getElementById('startBtn');
+            const fill = document.getElementById('fill');
+            const status = document.getElementById('status');
+            const result = document.getElementById('result');
+
+            btn.style.display = 'none';
+            let width = 0;
+
+            const messages = [
+                "Scanning DNA...",
+                "Analyzing shared secrets...",
+                "Error: No brain cells detected...",
+                "Checking patience levels...",
+                "Syncing with heart..."
+            ];
+
+            const id = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(id);
+                    status.innerText = "SCAN COMPLETED!";
+                    result.style.display = 'block';
+                } else {
+                    width++;
+                    fill.style.width = width + '%';
+                    if (width % 20 === 0) {
+                        status.innerText = messages[Math.floor(width / 20) - 1];
+                    }
+                }
+            }, 50);
+        }
+    </script>
+</body>
+
+</html>
